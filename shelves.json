@@ -3,12 +3,12 @@
     "name": "Tech Voices",
     "people": [
       { "name": "Marques Brownlee", "handle": "MKBHD" },
-      { "name": "Justine Ezarik", "handle": "iJustine" },
+      { "name": "Justine Ezarik", "handle": "iJustine", "female": true },
       { "name": "Nilay Patel", "handle": "reckless" },
-      { "name": "Joanna Stern", "handle": "JoannaStern" },
-      { "name": "Sara Dietschy", "handle": "SaraDietschy" },
+      { "name": "Joanna Stern", "handle": "JoannaStern", "female": true },
+      { "name": "Sara Dietschy", "handle": "SaraDietschy", "female": true },
       { "name": "Austin Evans", "handle": "austinnotduncan" },
-      { "name": "Becca Farsace", "handle": "beccakfarsace" }
+      { "name": "Becca Farsace", "handle": "beccakfarsace", "female": true }
     ]
   },
   {
@@ -39,13 +39,13 @@
     "people": [
       { "name": "Troy Hunt", "handle": "troyhunt" },
       { "name": "Bruce Schneier", "handle": "schneierblog" },
-      { "name": "Katie Moussouris", "handle": "k8em0" },
+      { "name": "Katie Moussouris", "handle": "k8em0", "female": true },
       { "name": "Marcus Hutchins", "handle": "MalwareTechBlog" },
       { "name": "Tavis Ormandy", "handle": "taviso" },
-      { "name": "Lesley Carhart", "handle": "hacks4pancakes" },
+      { "name": "Lesley Carhart", "handle": "hacks4pancakes", "female": true },
       { "name": "Ryan Naraine", "handle": "ryanaraine" },
       { "name": "Mikko Hypponen", "handle": "mikko" },
-      { "name": "Jen Easterly", "handle": "CISAJen" },
+      { "name": "Jen Easterly", "handle": "CISAJen", "female": true },
       { "name": "Florian Roth", "handle": "cyb3rops" }
     ]
   },

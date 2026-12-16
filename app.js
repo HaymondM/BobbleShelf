@@ -70,6 +70,68 @@
     return "rgb(" + r + "," + g + "," + b + ")";
   }
 
+  function femaleHeadSVG(h) {
+    var headColor = pick(HEADS, h, 1);
+    var topColor  = pick(TOPS,  h, 2 + 1 + ((h >> 4) % 3));
+    var style = (h >> 3) % 4; /* 4 feminine headgear styles */
+    var mouth = (h >> 5) % 3;
+    var mouthPath = mouth === 0
+      ? '<path d="M44 67 Q55 78 66 67" fill="none" stroke="#b04060" stroke-width="2.8" stroke-linecap="round"/>'
+      : mouth === 1
+        ? '<path d="M43 65 Q55 78 67 65 Z" fill="#c05070"/>'
+        : '<path d="M46 68 Q50 72 55 68 Q60 72 64 68" fill="none" stroke="#b04060" stroke-width="2.4" stroke-linecap="round"/>';
+
+    return (
+      '<svg viewBox="0 0 110 100" width="110" height="100" aria-hidden="true" focusable="false">' +
+      femaleHeadgear(style, topColor) +
+      /* head — slightly taller / rounder */
+      '<ellipse cx="55" cy="54" rx="39" ry="41" fill="' + headColor + '" stroke="rgba(0,0,0,0.22)" stroke-width="2"/>' +
+      '<ellipse cx="55" cy="70" rx="28" ry="16" fill="rgba(0,0,0,0.05)"/>' +
+      /* eyes — larger with lashes */
+      '<ellipse cx="41" cy="51" rx="7.5" ry="7" fill="#ffffff" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>' +
+      '<ellipse cx="69" cy="51" rx="7.5" ry="7" fill="#ffffff" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>' +
+      '<ellipse cx="41" cy="52" rx="4" ry="3.8" fill="#2b2b33"/>' +
+      '<ellipse cx="69" cy="52" rx="4" ry="3.8" fill="#2b2b33"/>' +
+      '<circle cx="42.5" cy="51" r="1.3" fill="#fff"/>' +
+      '<circle cx="70.5" cy="51" r="1.3" fill="#fff"/>' +
+      /* lashes */
+      '<path d="M33 45 Q37 42 41 44" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M49 44 Q53 41 57 43" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M61 43 Q65 41 69 44" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M77 45 Q73 42 69 44" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
+      /* upper lash line */
+      '<path d="M34 46 Q41 43 48 46" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M62 46 Q69 43 76 46" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="1.6" stroke-linecap="round"/>' +
+      /* rosy cheeks */
+      '<ellipse cx="30" cy="62" rx="7" ry="4" fill="rgba(240,120,140,0.38)"/>' +
+      '<ellipse cx="80" cy="62" rx="7" ry="4" fill="rgba(240,120,140,0.38)"/>' +
+      /* small nose */
+      '<ellipse cx="55" cy="60" rx="2.5" ry="1.8" fill="rgba(0,0,0,0.1)"/>' +
+      mouthPath +
+      "</svg>"
+    );
+  }
+
+  function femaleHeadgear(style, color) {
+    switch (style) {
+      case 0: /* high ponytail */
+        return '<circle cx="55" cy="8" r="8" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
+               '<rect x="51" y="8" width="8" height="22" rx="4" fill="' + color + '"/>' +
+               '<path d="M18 50 Q22 14 55 12 Q88 14 92 50 Q78 32 55 32 Q32 32 18 50 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>';
+      case 1: /* bun with bow */
+        return '<circle cx="55" cy="10" r="11" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
+               '<path d="M43 10 Q48 4 55 8 Q62 4 67 10 Q62 16 55 12 Q48 16 43 10 Z" fill="rgba(255,255,255,0.55)"/>' +
+               '<path d="M18 50 Q22 14 55 12 Q88 14 92 50 Q78 32 55 32 Q32 32 18 50 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>';
+      case 2: /* side sweep */
+        return '<path d="M14 55 Q12 8 55 7 Q96 8 97 50 L84 46 Q82 24 68 20 Q55 16 40 22 Q25 28 22 50 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
+               '<path d="M14 55 Q16 60 24 58 Q22 50 22 50 Z" fill="' + shade(color) + '"/>';
+      default: /* wavy shoulder length */
+        return '<path d="M12 62 Q10 8 55 6 Q100 8 98 62 L88 60 Q90 30 76 24 Q55 18 34 24 Q20 30 22 60 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
+               '<path d="M12 62 Q14 72 20 68 Q16 58 22 60 Z" fill="' + shade(color) + '"/>' +
+               '<path d="M98 62 Q96 72 90 68 Q94 58 88 60 Z" fill="' + shade(color) + '"/>';
+    }
+  }
+
   function headSVG(h) {
     var headColor = pick(HEADS, h, 1);
     var topColor = pick(TOPS, h, 2 + 1 + ((h >> 4) % 3)); /* always differs from the head pick */
@@ -423,10 +485,11 @@
     var label = "Open the X profile of " + person.name + " (@" + person.handle + ")";
     var delay = -((h % 26) / 10).toFixed(2);
     var dur = (2.3 + ((h >> 7) % 12) / 10).toFixed(2);
+    var head = person.female ? femaleHeadSVG(h) : headSVG(h);
     return (
       '<button type="button" class="bobble" data-url="https://x.com/' + encodeURIComponent(person.handle) + '" data-handle="' + escapeAttr(person.handle) + '" aria-label="' + escapeAttr(label) + '">' +
       '<span class="figure">' +
-      '<span class="head-wrap" style="animation-delay:' + delay + 's; animation-duration:' + dur + 's">' + headSVG(h) + "</span>" +
+      '<span class="head-wrap" style="animation-delay:' + delay + 's; animation-duration:' + dur + 's">' + head + "</span>" +
       SPRING_SVG +
       '<span class="body-wrap">' + bodySVG(person.name, h) + "</span>" +
       "</span>" +
