@@ -130,6 +130,83 @@
     );
   }
 
+  /* ---------------- feature: visit counter (localStorage) ---------------- */
+
+  var VISITS_KEY = "bobbleshelf_visits";
+
+  function loadVisits() {
+    try { return JSON.parse(localStorage.getItem(VISITS_KEY) || "{}"); }
+    catch (e) { return {}; }
+  }
+
+  function saveVisits(v) {
+    try { localStorage.setItem(VISITS_KEY, JSON.stringify(v)); } catch (e) {}
+  }
+
+  function incrementVisit(handle) {
+    var v = loadVisits();
+    v[handle] = (v[handle] || 0) + 1;
+    saveVisits(v);
+    return v[handle];
+  }
+
+  function visitBadgeHTML(handle) {
+    var count = (loadVisits()[handle] || 0);
+    if (count === 0) return '';
+    var icon = count >= 10 ? '⭐' : count >= 5 ? '🔥' : '';
+    return (
+      '<span class="visit-badge" aria-label="' + count + ' visit' + (count === 1 ? '' : 's') + '">' +
+      (icon ? icon + ' ' : '') + count +
+      '</span>'
+    );
+  }
+
+  function refreshBadge(btn) {
+    var handle = btn.dataset.handle;
+    var nameplate = btn.querySelector('.nameplate');
+    if (!nameplate || !handle) return;
+    var old = nameplate.querySelector('.visit-badge');
+    if (old) old.remove();
+    var html = visitBadgeHTML(handle);
+    if (html) nameplate.insertAdjacentHTML('beforeend', html);
+  }
+
+  /* ---------------- feature: day / night toggle ---------------- */
+
+  var nightMode = false;
+
+  function loadNightMode() {
+    try { return localStorage.getItem('bobbleshelf_night') === '1'; }
+    catch (e) { return false; }
+  }
+
+  function saveNightMode(val) {
+    try { localStorage.setItem('bobbleshelf_night', val ? '1' : '0'); } catch (e) {}
+  }
+
+  function applyNightMode(val) {
+    nightMode = val;
+    document.documentElement.classList.toggle('night', val);
+    var btn = document.getElementById('nightToggle');
+    if (btn) {
+      btn.textContent = val ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', val ? 'Switch to day mode' : 'Switch to night mode');
+      btn.setAttribute('aria-pressed', String(val));
+    }
+    saveNightMode(val);
+  }
+
+  function initNightToggle() {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'nightToggle';
+    btn.className = 'night-toggle';
+    btn.setAttribute('aria-pressed', 'false');
+    document.querySelector('.masthead').appendChild(btn);
+    btn.addEventListener('click', function () { applyNightMode(!nightMode); });
+    applyNightMode(loadNightMode());
+  }
+
   /* ---------------- easter egg: Marshall's golden bobblehead ---------------- */
 
   var GOLDEN_SPRING =
@@ -347,7 +424,7 @@
     var delay = -((h % 26) / 10).toFixed(2);
     var dur = (2.3 + ((h >> 7) % 12) / 10).toFixed(2);
     return (
-      '<button type="button" class="bobble" data-url="https://x.com/' + encodeURIComponent(person.handle) + '" aria-label="' + escapeAttr(label) + '">' +
+      '<button type="button" class="bobble" data-url="https://x.com/' + encodeURIComponent(person.handle) + '" data-handle="' + escapeAttr(person.handle) + '" aria-label="' + escapeAttr(label) + '">' +
       '<span class="figure">' +
       '<span class="head-wrap" style="animation-delay:' + delay + 's; animation-duration:' + dur + 's">' + headSVG(h) + "</span>" +
       SPRING_SVG +
@@ -357,6 +434,7 @@
       '<span class="nameplate">' +
       '<span class="p-name">' + escapeHTML(person.name) + "</span>" +
       '<span class="p-handle">@' + escapeHTML(person.handle) + "</span>" +
+      visitBadgeHTML(person.handle) +
       "</span>" +
       "</button>"
     );
@@ -461,6 +539,11 @@
     void figure.offsetWidth; /* restart animation */
     figure.classList.add("wobble");
     playBoing();
+    /* increment visit count and refresh badge immediately */
+    if (btn.dataset.handle) {
+      incrementVisit(btn.dataset.handle);
+      refreshBadge(btn);
+    }
     window.setTimeout(function () {
       window.open(btn.dataset.url, "_blank", "noopener");
       btn.dataset.opening = "0";
@@ -478,7 +561,7 @@
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
       })
-      .then(function (data) { render(data); initKonami(); })
+      .then(function (data) { render(data); initKonami(); initNightToggle(); })
       .catch(function () {
         track.innerHTML =
           '<p class="error">Could not load shelves.json. Serve this folder with a static server (or visit the GitHub Pages URL) instead of opening the file directly.</p>';
