@@ -1,88 +1,97 @@
 # BobbleShelf
 
-A single-page, no-backend web app: a cozy wooden shelf lined with original, cartoon
+A single-page, no-backend web app: a cozy wooden shelf lined with original cartoon
 bobbleheads. Each figure is generated from a person's initials and a palette derived
-from their handle, so no two shelves look the same. Clicking a bobblehead gives it a
-big spring wobble with a "boing", then opens that person's X profile in a new tab.
+from their X handle — no two look the same. Click one and it springs into a wobble
+with a "boing" sound, then opens that person's X profile in a new tab.
 
-Runs as plain HTML/CSS/JS with no build step, so it deploys directly to GitHub Pages.
+No build step, no dependencies. Deploys directly to GitHub Pages.
 
-## Screenshot
+🌐 **Live site:** https://haymondm.github.io/BobbleShelf/
+
+---
 
 ![BobbleShelf screenshot](docs/screenshot.png)
 
-_(Placeholder — drop a screenshot at `docs/screenshot.png` to replace it.)_
+---
+
+## Features
+
+- **5 shelves** — Tech Voices, AI Builders, Open Source Maintainers, Infosec & Security Research, Dev Tools
+- **Original SVG bobbleheads** — big round head, spring neck, small body, brass nameplate. Abstract toy-line colors only; no skin tones or real likenesses
+- **Three animation tiers** — gentle idle bob, faster hover wind-up, big spring wobble + WebAudio "boing" on click
+- **Shelf switcher** — tab buttons and arrow navigation with a smooth slide transition
+- **Keyboard accessible** — Tab to focus, Enter to activate, Left/Right arrows to switch shelves, full `aria-label` coverage
+- **Responsive** — figures wrap to multiple rows on mobile
+- **Easter egg** — try the Konami code 👑
+- **Easy to edit** — all shelf and people data lives in one `shelves.json` file
 
 ## What's inside
 
-| File          | Purpose                                                        |
-| ------------- | -------------------------------------------------------------- |
-| `index.html`  | Page shell: masthead, shelf switcher, viewport, disclaimer     |
-| `styles.css`  | Warm room lighting, wood-grain shelf planks, bobble animations |
-| `app.js`      | Loads `shelves.json`, builds SVG figures, sound + navigation    |
-| `shelves.json`| The data: shelves and the people standing on them              |
+| File            | Purpose                                                         |
+| --------------- | --------------------------------------------------------------- |
+| `index.html`    | Page shell: masthead, shelf switcher, viewport, disclaimer      |
+| `styles.css`    | Warm room lighting, wood-grain planks, bobble animations        |
+| `app.js`        | Loads `shelves.json`, builds SVG figures, sound + navigation    |
+| `shelves.json`  | All shelf and people data — the only file you need to edit      |
+| `docs/screenshot.png` | README screenshot                                         |
 
 ## Running locally
 
-Open the folder with any static server, e.g.:
-
-```
+```bash
 npx serve .
 # or
 python -m http.server
 ```
 
-Opening `index.html` directly from disk also works in most browsers, but fetching
-`shelves.json` is blocked on `file://` in some of them, so a local server is the
-reliable option.
+Opening `index.html` directly from disk works in most browsers, but `fetch()` on
+`file://` is blocked in some. A local server is the reliable option.
 
-## Deploying to GitHub Pages
+## Adding a shelf
 
-1. Push this repository to GitHub.
-2. In the repo, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main`
-   and the `/ (root)` folder.
-4. Save, and the site appears at `https://<user>.github.io/BobbleShelf/`.
-
-## Adding a shelf or a person
-
-Edit `shelves.json` — that is the only change needed. Each shelf is an object with a
-`name` and a list of `people`; each person needs a display `name` and an X `handle`
-(without the leading `@`).
-
-To add a whole new shelf:
+Open `shelves.json` and append a new object to the array:
 
 ```json
 {
   "name": "Web Wizards",
   "people": [
-    { "name": "Ada Lovelace", "handle": "ada-example" }
+    { "name": "Ada Lovelace", "handle": "ada-example" },
+    { "name": "Grace Hopper", "handle": "grace-example" }
   ]
 }
 ```
 
-To add a person to an existing shelf, append an entry to that shelf's `people` array:
+Reload the page — the new tab and figures appear immediately.
+
+## Adding a person to an existing shelf
+
+Find that shelf's `people` array and append an entry:
 
 ```json
 { "name": "Grace Hopper", "handle": "grace-example" }
 ```
 
-Reload the page and the new figure appears with its own generated bobblehead, palette,
-and nameplate.
+The bobblehead, palette, and nameplate are all generated automatically from the handle.
+
+## Deploying to GitHub Pages
+
+1. Push the repo to GitHub.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment** choose **Deploy from a branch**, select `master` and `/ (root)`.
+4. Save. The site goes live at `https://<your-username>.github.io/BobbleShelf/`.
+
+Future pushes redeploy automatically within about a minute.
 
 ## Notes
 
-- All characters are original stylized cartoons in a fixed toy-line palette: heads and
-  headgear come from abstract colors (mint, coral, lavender, sky blue, ...), never from
-  human skin tones or hair colors, so a figure never implies anything about a real
-  person's appearance.
-- The app respects `prefers-reduced-motion`: idle bobbing and wobbles are disabled
-  for visitors who ask for reduced motion.
-- Every figure is a real button with an `aria-label`; it can be focused with Tab and
-  activated with Enter, and the shelf tabs support Left/Right arrow keys.
+- Figures use abstract toy-line colors (mint, coral, lavender, sky blue, etc.) — never human skin tones or hair colors — so no figure implies anything about a real person's appearance.
+- `prefers-reduced-motion` is respected: all animations are disabled for users who request it.
+- The WebAudio boing is synthesized in-browser; no audio files are needed.
 
 ## Attribution
 
-Built with Kiro.
+Built with [Kiro](https://kiro.dev).
 
-_Fan-made tribute. Not affiliated with or endorsed by X or the people shown._
+---
+
+*Fan-made tribute. Not affiliated with or endorsed by X or the people shown.*
