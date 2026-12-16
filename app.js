@@ -73,62 +73,103 @@
   function femaleHeadSVG(h) {
     var headColor = pick(HEADS, h, 1);
     var topColor  = pick(TOPS,  h, 2 + 1 + ((h >> 4) % 3));
-    var style = (h >> 3) % 4; /* 4 feminine headgear styles */
+    var style = (h >> 3) % 4;
     var mouth = (h >> 5) % 3;
     var mouthPath = mouth === 0
-      ? '<path d="M44 67 Q55 78 66 67" fill="none" stroke="#b04060" stroke-width="2.8" stroke-linecap="round"/>'
+      ? '<path d="M44 67 Q55 79 66 67" fill="none" stroke="#c04470" stroke-width="2.8" stroke-linecap="round"/>'
       : mouth === 1
-        ? '<path d="M43 65 Q55 78 67 65 Z" fill="#c05070"/>'
-        : '<path d="M46 68 Q50 72 55 68 Q60 72 64 68" fill="none" stroke="#b04060" stroke-width="2.4" stroke-linecap="round"/>';
+        ? '<path d="M43 66 Q55 80 67 66 Z" fill="#c04470"/>'
+        : '<path d="M46 68 Q50 73 55 68 Q60 73 64 68" fill="none" stroke="#c04470" stroke-width="2.4" stroke-linecap="round"/>';
 
     return (
-      '<svg viewBox="0 0 110 100" width="110" height="100" aria-hidden="true" focusable="false">' +
+      '<svg viewBox="0 0 110 108" width="110" height="108" aria-hidden="true" focusable="false">' +
+      /* headgear drawn first so head sits on top of it */
       femaleHeadgear(style, topColor) +
-      /* head — slightly taller / rounder */
-      '<ellipse cx="55" cy="54" rx="39" ry="41" fill="' + headColor + '" stroke="rgba(0,0,0,0.22)" stroke-width="2"/>' +
-      '<ellipse cx="55" cy="70" rx="28" ry="16" fill="rgba(0,0,0,0.05)"/>' +
-      /* eyes — larger with lashes */
-      '<ellipse cx="41" cy="51" rx="7.5" ry="7" fill="#ffffff" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>' +
-      '<ellipse cx="69" cy="51" rx="7.5" ry="7" fill="#ffffff" stroke="rgba(0,0,0,0.25)" stroke-width="1"/>' +
-      '<ellipse cx="41" cy="52" rx="4" ry="3.8" fill="#2b2b33"/>' +
-      '<ellipse cx="69" cy="52" rx="4" ry="3.8" fill="#2b2b33"/>' +
-      '<circle cx="42.5" cy="51" r="1.3" fill="#fff"/>' +
-      '<circle cx="70.5" cy="51" r="1.3" fill="#fff"/>' +
-      /* lashes */
-      '<path d="M33 45 Q37 42 41 44" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<path d="M49 44 Q53 41 57 43" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<path d="M61 43 Q65 41 69 44" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<path d="M77 45 Q73 42 69 44" fill="none" stroke="rgba(0,0,0,0.65)" stroke-width="2.2" stroke-linecap="round"/>' +
-      /* upper lash line */
-      '<path d="M34 46 Q41 43 48 46" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<path d="M62 46 Q69 43 76 46" fill="none" stroke="rgba(0,0,0,0.5)" stroke-width="1.6" stroke-linecap="round"/>' +
+      /* head — slightly taller ellipse */
+      '<ellipse cx="55" cy="57" rx="39" ry="41" fill="' + headColor + '" stroke="rgba(0,0,0,0.25)" stroke-width="2.5"/>' +
+      /* subtle chin shadow */
+      '<ellipse cx="55" cy="74" rx="26" ry="12" fill="rgba(0,0,0,0.06)"/>' +
+      /* eye whites — rounder, bigger */
+      '<ellipse cx="41" cy="53" rx="8.5" ry="8.5" fill="#ffffff" stroke="rgba(0,0,0,0.2)" stroke-width="1.2"/>' +
+      '<ellipse cx="69" cy="53" rx="8.5" ry="8.5" fill="#ffffff" stroke="rgba(0,0,0,0.2)" stroke-width="1.2"/>' +
+      /* irises — round, full circles */
+      '<circle cx="41" cy="54" r="5.2" fill="#2b2b44"/>' +
+      '<circle cx="69" cy="54" r="5.2" fill="#2b2b44"/>' +
+      /* highlights */
+      '<circle cx="43" cy="52" r="1.6" fill="#ffffff"/>' +
+      '<circle cx="71" cy="52" r="1.6" fill="#ffffff"/>' +
+      /* upper lash band — thick dark arc just above eye */
+      '<path d="M32.5 48 Q41 43.5 49.5 48" fill="none" stroke="#1a1a2a" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M60.5 48 Q69 43.5 77.5 48" fill="none" stroke="#1a1a2a" stroke-width="3" stroke-linecap="round"/>' +
+      /* individual lash spikes — short, fine */
+      '<line x1="34" y1="47.5" x2="32" y2="44" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="38" y1="45.2" x2="37" y2="42" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="41" y1="44.5" x2="41" y2="41.5" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="44" y1="45.2" x2="45" y2="42" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="48" y1="47.5" x2="50" y2="44.5" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="62" y1="47.5" x2="60" y2="44.5" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="66" y1="45.2" x2="65" y2="42" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="69" y1="44.5" x2="69" y2="41.5" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="72" y1="45.2" x2="73" y2="42" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<line x1="76" y1="47.5" x2="78" y2="44" stroke="#1a1a2a" stroke-width="1.4" stroke-linecap="round"/>' +
+      /* eyebrows — thin, arched, high */
+      '<path d="M33 41 Q41 36.5 49 40" fill="none" stroke="#3a2a1a" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<path d="M61 40 Q69 36.5 77 41" fill="none" stroke="#3a2a1a" stroke-width="1.5" stroke-linecap="round"/>' +
       /* rosy cheeks */
-      '<ellipse cx="30" cy="62" rx="7" ry="4" fill="rgba(240,120,140,0.38)"/>' +
-      '<ellipse cx="80" cy="62" rx="7" ry="4" fill="rgba(240,120,140,0.38)"/>' +
-      /* small nose */
-      '<ellipse cx="55" cy="60" rx="2.5" ry="1.8" fill="rgba(0,0,0,0.1)"/>' +
+      '<ellipse cx="29" cy="64" rx="8" ry="5" fill="rgba(240,110,140,0.32)"/>' +
+      '<ellipse cx="81" cy="64" rx="8" ry="5" fill="rgba(240,110,140,0.32)"/>' +
+      /* tiny nose */
+      '<path d="M52 63 Q55 66 58 63" fill="none" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" stroke-linecap="round"/>' +
       mouthPath +
       "</svg>"
     );
   }
 
   function femaleHeadgear(style, color) {
+    var dk = shade(color);
     switch (style) {
-      case 0: /* high ponytail */
-        return '<circle cx="55" cy="8" r="8" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
-               '<rect x="51" y="8" width="8" height="22" rx="4" fill="' + color + '"/>' +
-               '<path d="M18 50 Q22 14 55 12 Q88 14 92 50 Q78 32 55 32 Q32 32 18 50 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>';
-      case 1: /* bun with bow */
-        return '<circle cx="55" cy="10" r="11" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
-               '<path d="M43 10 Q48 4 55 8 Q62 4 67 10 Q62 16 55 12 Q48 16 43 10 Z" fill="rgba(255,255,255,0.55)"/>' +
-               '<path d="M18 50 Q22 14 55 12 Q88 14 92 50 Q78 32 55 32 Q32 32 18 50 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>';
-      case 2: /* side sweep */
-        return '<path d="M14 55 Q12 8 55 7 Q96 8 97 50 L84 46 Q82 24 68 20 Q55 16 40 22 Q25 28 22 50 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
-               '<path d="M14 55 Q16 60 24 58 Q22 50 22 50 Z" fill="' + shade(color) + '"/>';
-      default: /* wavy shoulder length */
-        return '<path d="M12 62 Q10 8 55 6 Q100 8 98 62 L88 60 Q90 30 76 24 Q55 18 34 24 Q20 30 22 60 Z" fill="' + color + '" stroke="rgba(0,0,0,0.18)" stroke-width="1.5"/>' +
-               '<path d="M12 62 Q14 72 20 68 Q16 58 22 60 Z" fill="' + shade(color) + '"/>' +
-               '<path d="M98 62 Q96 72 90 68 Q94 58 88 60 Z" fill="' + shade(color) + '"/>';
+      case 0: /* high ponytail — hair band + tail clearly above head */
+        return (
+          /* hair mass on top */
+          '<path d="M20 54 Q22 10 55 8 Q88 10 90 54 Q76 30 55 28 Q34 30 20 54 Z" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>' +
+          /* tail stalk */
+          '<rect x="50" y="2" width="10" height="26" rx="5" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="1.5"/>' +
+          /* tail puff */
+          '<ellipse cx="55" cy="4" rx="11" ry="9" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>' +
+          /* hair tie band */
+          '<rect x="49" y="22" width="12" height="6" rx="3" fill="' + dk + '" stroke="rgba(0,0,0,0.4)" stroke-width="1.2"/>'
+        );
+      case 1: /* bun with bow — large bun, clear bow loops */
+        return (
+          '<path d="M20 54 Q22 10 55 8 Q88 10 90 54 Q76 30 55 28 Q34 30 20 54 Z" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>' +
+          /* bun circle */
+          '<circle cx="55" cy="8" r="13" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>' +
+          /* bow left loop */
+          '<ellipse cx="43" cy="8" rx="9" ry="6" fill="' + dk + '" stroke="rgba(0,0,0,0.4)" stroke-width="1.5" transform="rotate(-20 43 8)"/>' +
+          /* bow right loop */
+          '<ellipse cx="67" cy="8" rx="9" ry="6" fill="' + dk + '" stroke="rgba(0,0,0,0.4)" stroke-width="1.5" transform="rotate(20 67 8)"/>' +
+          /* bow knot */
+          '<circle cx="55" cy="8" r="4" fill="' + dk + '" stroke="rgba(0,0,0,0.4)" stroke-width="1.2"/>'
+        );
+      case 2: /* side sweep — voluminous one-side drape */
+        return (
+          '<path d="M14 60 Q10 6 55 5 Q96 6 97 52 L85 48 Q84 20 68 16 Q55 12 38 18 Q22 24 20 52 Z" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>' +
+          /* swept side volume */
+          '<path d="M14 60 Q8 72 18 70 Q14 56 20 52 Z" fill="' + dk + '" stroke="rgba(0,0,0,0.3)" stroke-width="1.2"/>' +
+          /* highlight wave */
+          '<path d="M22 30 Q35 18 55 16" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-linecap="round"/>'
+        );
+      default: /* wavy shoulder-length — wide with wave detail */
+        return (
+          '<path d="M10 65 Q8 5 55 4 Q102 5 100 65 L90 62 Q92 26 76 18 Q55 12 34 18 Q18 26 20 62 Z" fill="' + color + '" stroke="rgba(0,0,0,0.35)" stroke-width="2"/>' +
+          /* left wave tail */
+          '<path d="M10 65 Q8 80 16 76 Q12 62 20 62 Z" fill="' + dk + '" stroke="rgba(0,0,0,0.3)" stroke-width="1.2"/>' +
+          /* right wave tail */
+          '<path d="M100 65 Q102 80 94 76 Q98 62 90 62 Z" fill="' + dk + '" stroke="rgba(0,0,0,0.3)" stroke-width="1.2"/>' +
+          /* wave highlight lines */
+          '<path d="M22 36 Q35 22 55 18" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round"/>' +
+          '<path d="M20 50 Q28 42 40 38" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-linecap="round"/>'
+        );
     }
   }
 
