@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BobbleShelf — a cozy shelf of bobbleheads</title>
+  <meta name="description" content="A fan-made, single-page bobblehead shelf. Click a figure to open that person's X profile." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="room">
+    <header class="masthead">
+      <h1>BobbleShelf</h1>
+      <p class="tagline">A cozy wooden shelf of bobbleheads. Click one to visit their X profile.</p>
+    </header>
+
+    <nav class="switcher" aria-label="Shelf selector">
+      <button type="button" class="arrow" id="prevBtn" aria-label="Previous shelf">&#8592;</button>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Shelves"></div>
+      <button type="button" class="arrow" id="nextBtn" aria-label="Next shelf">&#8594;</button>
+    </nav>
+
+    <main class="viewport" id="viewport">
+      <div class="track" id="track"></div>
+    </main>
+
+    <p class="hint">Tip: hover to wind them up, click for the big wobble.</p>
+
+    <footer class="disclaimer">
+      Fan-made tribute. Not affiliated with or endorsed by X or the people shown.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

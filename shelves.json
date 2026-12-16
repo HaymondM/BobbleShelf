@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Tech Voices",
+    "people": [
+      { "name": "Marques Brownlee", "handle": "MKBHD" },
+      { "name": "Justine Ezarik", "handle": "iJustine" },
+      { "name": "Nilay Patel", "handle": "reckless" },
+      { "name": "Joanna Stern", "handle": "JoannaStern" },
+      { "name": "Sara Dietschy", "handle": "SaraDietschy" },
+      { "name": "Austin Evans", "handle": "austinnotduncan" },
+      { "name": "Becca Farsace", "handle": "beccakfarsace" }
+    ]
+  },
+  {
+    "name": "AI Builders",
+    "people": [
+      { "name": "Andrej Karpathy", "handle": "karpathy" },
+      { "name": "Yann LeCun", "handle": "ylecun" },
+      { "name": "Jim Fan", "handle": "DrJimFan" },
+      { "name": "Demis Hassabis", "handle": "demishassabis" },
+      { "name": "David Ha", "handle": "hardmaru" },
+      { "name": "Swyx", "handle": "swyx" },
+      { "name": "Clement Delangue", "handle": "ClementDelangue" }
+    ]
+  },
+  {
+    "name": "Open Source Maintainers",
+    "people": [
+      { "name": "Mitchell Hashimoto", "handle": "mitchellh" },
+      { "name": "Kelsey Hightower", "handle": "kelseyhightower" },
+      { "name": "Feross Aboukhadijeh", "handle": "feross" },
+      { "name": "Kent C. Dodds", "handle": "KentCDodds" },
+      { "name": "Solomon Hykes", "handle": "solomonstre" },
+      { "name": "Justin Searls", "handle": "searls" }
+    ]
+  },
+  {
+    "name": "Infosec & Security Research",
+    "people": [
+      { "name": "Troy Hunt", "handle": "troyhunt" },
+      { "name": "Bruce Schneier", "handle": "schneierblog" },
+      { "name": "Katie Moussouris", "handle": "k8em0" },
+      { "name": "Marcus Hutchins", "handle": "MalwareTechBlog" },
+      { "name": "Tavis Ormandy", "handle": "taviso" },
+      { "name": "Lesley Carhart", "handle": "hacks4pancakes" },
+      { "name": "Ryan Naraine", "handle": "ryanaraine" },
+      { "name": "Mikko Hypponen", "handle": "mikko" },
+      { "name": "Jen Easterly", "handle": "CISAJen" },
+      { "name": "Florian Roth", "handle": "cyb3rops" }
+    ]
+  },
+  {
+    "name": "Dev Tools",
+    "people": [
+      { "name": "Guillermo Rauch", "handle": "rauchg" },
+      { "name": "Evan You", "handle": "youyuxi" },
+      { "name": "Rich Harris", "handle": "Rich_Harris" },
+      { "name": "Ryan Florence", "handle": "ryanflorence" },
+      { "name": "Wes Bos", "handle": "wesbos" },
+      { "name": "Tobias Lütke", "handle": "tobi" }
+    ]
+  }
+]
