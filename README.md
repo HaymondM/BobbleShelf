@@ -90,7 +90,7 @@ Future pushes redeploy automatically within about a minute.
 
 ## Attribution
 
-Built with [Kiro](https://kiro.dev).
+Built with GitHub Copilot Fusion #CopilotFusionSweepstakes
 
 ---
 
